@@ -1,0 +1,31 @@
+body {
+    font-family: Arial;
+    background: #f2f2f2;
+}
+
+#contactForm {
+    background: white;
+    padding: 20px;
+    width: 300px;
+    margin: auto;
+    margin-top: 50px;
+    border-radius: 10px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+}
+
+#submitBtn {
+    background: blue;
+    color: white;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+#submitBtn:hover {
+    background: darkblue;
+}
