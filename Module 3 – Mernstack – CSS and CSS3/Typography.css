@@ -1,0 +1,12 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    padding: 20px;
+}
+
+h1 {
+    font-family: 'Poppins', sans-serif;
+}
+
+p {
+    line-height: 1.6;
+}
