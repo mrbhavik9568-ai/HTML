@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zomato Food Order Form</title>
+    <style>
+        :root {
+            --zomato-red: #e23744;
+            --zomato-red-dark: #cb202d;
+            --text-main: #1c1c1c;
+            --text-secondary: #696969;
+            --bg-color: #f8f8f8;
+            --card-border: #e8e8e8;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .order-card {
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+            max-width: 540px;
+            width: 100%;
+            padding: 35px;
+            box-sizing: border-box;
+            border: 1px solid var(--card-border);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #f2f2f2;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .brand-logo {
+            font-size: 2.2rem;
+            font-weight: 900;
+            font-style: italic;
+            color: var(--zomato-red);
+            letter-spacing: -1px;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .required-tag {
+            color: var(--zomato-red);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            box-sizing: border-box;
+            background-color: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--zomato-red);
+            box-shadow: 0 0 0 3px rgba(226, 55, 68, 0.15);
+        }
+
+        /* Styling for disabled input (Task 5) */
+        input:disabled {
+            background-color: #f1f3f5;
+            color: #718096;
+            cursor: not-allowed;
+            border: 1px dashed #cbd5e1;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .order-btn {
+            background-color: var(--zomato-red);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 20px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            margin-top: 10px;
+        }
+
+        .order-btn:hover {
+            background-color: var(--zomato-red-dark);
+        }
+
+        .order-btn:active {
+            transform: scale(0.99);
+        }
+
+        .note-box {
+            background-color: #fef2f2;
+            border-left: 4px solid var(--zomato-red);
+            border-radius: 6px;
+            padding: 12px 14px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #991b1b;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="order-card">
+        <div class="header">
+            <h1 class="brand-logo">zomato</h1>
+            <p class="subtitle">Quick Order & Fast Delivery</p>
+        </div>
+
+        <form action="#" method="POST">
+
+            <!-- Task 5: Disabled input field for fixed Order ID -->
+            <!-- 
+                ========================================================================
+                EXPLANATION FOR DISABLED ORDER ID FIELD:
+                The 'order_id' input field is set to 'disabled' because an Order ID is 
+                a system-generated, immutable identifier created by the server or database.
+                Users must NOT be able to modify, overwrite, or forge this ID; otherwise, 
+                it would lead to:
+                1. Security vulnerabilities (ID tampering / insecure direct object references).
+                2. Order collisions and database integrity violations.
+                3. Broken transaction tracking across logistics, riders, and billing.
+                Note: In production, disabled fields are not submitted in the form payload,
+                ensuring the client cannot inject fabricated IDs.
+                ========================================================================
+            -->
+            <div class="form-group">
+                <label for="orderId">Tracking Order ID (System Generated)</label>
+                <input 
+                    type="text" 
+                    id="orderId" 
+                    name="order_id" 
+                    value="ORD12345" 
+                    disabled
+                >
+            </div>
+
+            <!-- Task 4: User Name input with required validation -->
+            <div class="form-group">
+                <label for="customerName">Customer Name <span class="required-tag">*</span></label>
+                <input 
+                    type="text" 
+                    id="customerName" 
+                    name="customer_name" 
+                    placeholder="Enter your full name" 
+                    required
+                >
+            </div>
+
+            <!-- Task 4: Select dropdown for food item (at least 3 options) -->
+            <div class="form-group">
+                <label for="foodItem">Select Food Item <span class="required-tag">*</span></label>
+                <select id="foodItem" name="food_item" required>
+                    <option value="" disabled selected>-- Choose your dish --</option>
+                    <option value="hyderabadi_biryani">Royal Hyderabadi Dum Biryani (₹320)</option>
+                    <option value="paneer_butter_masala">Paneer Butter Masala with 2 Naans (₹280)</option>
+                    <option value="wood_fired_pizza">12" Wood-Fired Farmhouse Pizza (₹450)</option>
+                    <option value="crispy_veg_burger">Double Cheese Crispy Burger & Fries (₹210)</option>
+                </select>
+            </div>
+
+            <!-- Task 4: Quantity input (number input with min & max) -->
+            <div class="form-group">
+                <label for="quantity">Quantity (Number of Portions) <span class="required-tag">*</span></label>
+                <input 
+                    type="number" 
+                    id="quantity" 
+                    name="quantity" 
+                    min="1" 
+                    max="20" 
+                    value="1" 
+                    required
+                >
+            </div>
+
+            <!-- Task 4: Textarea for delivery instructions with required validation -->
+            <div class="form-group">
+                <label for="deliveryInstructions">Delivery Instructions <span class="required-tag">*</span></label>
+                <textarea 
+                    id="deliveryInstructions" 
+                    name="delivery_instructions" 
+                    placeholder="e.g., Ring bell twice, leave with security, please do not honk..." 
+                    required
+                ></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="order-btn">Place Order Now</button>
+
+            <div class="note-box">
+                <strong>🔒 Why is the Order ID disabled?</strong><br>
+                It is a server-assigned transaction reference. Setting <code>disabled</code> prevents client-side tampering, accidental edits, and secures backend billing integrity.
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

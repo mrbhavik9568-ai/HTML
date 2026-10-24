@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Task 1: Essential meta viewport tag for mobile scaling -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Flipkart Product Card with Breakpoints</title>
+    
+    <style>
+        /* Base styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f1f3f6;
+            color: #212121;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 15px;
+        }
+
+        /* Live Breakpoint Indicator Banner */
+        .breakpoint-indicator {
+            background-color: #1e293b;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .breakpoint-tag {
+            background-color: #2874f0;
+            color: #ffffff;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        /* Container wrapper */
+        .card-container {
+            width: 100%;
+            max-width: 1050px;
+        }
+
+        /* ========================================================
+           BASE DESKTOP LAYOUT (> 1200px Default)
+           - Horizontal Layout: Image and Details side by side
+           ======================================================== */
+        .product-card {
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+            display: flex; /* Horizontal side-by-side */
+            flex-direction: row;
+            overflow: hidden;
+            
+            /* Desktop default padding */
+            padding: 32px;
+            gap: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .img-column {
+            flex: 0 0 380px;
+            position: relative;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .details-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Desktop Font Sizes */
+        .brand-badge {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #878787;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .product-title {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: #212121;
+            margin-bottom: 12px;
+            line-height: 1.25;
+        }
+
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .rating-badge {
+            background-color: #388e3c;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        .rating-count {
+            color: #878787;
+            font-size: 0.9rem;
+        }
+
+        .price-section {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .current-price {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: #212121;
+        }
+
+        .original-price {
+            font-size: 1.15rem;
+            color: #878787;
+            text-decoration: line-through;
+        }
+
+        .discount-percent {
+            color: #388e3c;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .product-description {
+            font-size: 1.05rem;
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .btn-buy-now {
+            background-color: #fb641b;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 16px 36px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: fit-content;
+            box-shadow: 0 4px 12px rgba(251, 100, 27, 0.35);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-buy-now:hover {
+            background-color: #e5530b;
+            transform: translateY(-2px);
+        }
+
+        /* ========================================================
+           TASK 3: BREAKPOINT 1 (max-width: 1200px)
+           - Large Laptop / Standard Desktop: Subtle scaling
+           ======================================================== */
+        @media only screen and (max-width: 1200px) {
+            .product-card {
+                padding: 26px;
+                gap: 24px;
+            }
+            .img-column {
+                flex: 0 0 320px;
+            }
+            .product-img {
+                height: 320px;
+            }
+            .product-title {
+                font-size: 1.6rem;
+            }
+            .current-price {
+                font-size: 1.85rem;
+            }
+            .product-description {
+                font-size: 0.98rem;
+            }
+            .btn-buy-now {
+                padding: 14px 30px;
+                font-size: 1.05rem;
+            }
+            #currentBreakpoint { content: "Desktop (<1200px)"; }
+        }
+
+        /* ========================================================
+           TASK 3: BREAKPOINT 2 (max-width: 900px)
+           - Tablet / Compact Screen
+           ======================================================== */
+        @media only screen and (max-width: 900px) {
+            .product-card {
+                padding: 20px;
+                gap: 20px;
+            }
+            .img-column {
+                flex: 0 0 260px;
+            }
+            .product-img {
+                height: 260px;
+            }
+            .product-title {
+                font-size: 1.4rem;
+            }
+            .current-price {
+                font-size: 1.6rem;
+            }
+            .product-description {
+                font-size: 0.92rem;
+                margin-bottom: 16px;
+            }
+            .btn-buy-now {
+                padding: 12px 26px;
+                font-size: 0.95rem;
+            }
+        }
+
+        /* ========================================================
+           TASK 2 & 3: BREAKPOINT 3 (max-width: 600px)
+           - Mobile Screen: Layout switches from horizontal to vertical
+           - Image on top, details below (flex-direction: column)
+           ======================================================== */
+        @media only screen and (max-width: 600px) {
+            .product-card {
+                /* Switch from horizontal to vertical */
+                flex-direction: column;
+                padding: 16px;
+                gap: 16px;
+            }
+            .img-column {
+                flex: 1 1 100%;
+                width: 100%;
+            }
+            .product-img {
+                width: 100%;
+                height: 240px;
+            }
+            .product-title {
+                font-size: 1.25rem;
+            }
+            .current-price {
+                font-size: 1.45rem;
+            }
+            .original-price {
+                font-size: 1rem;
+            }
+            .product-description {
+                font-size: 0.88rem;
+                margin-bottom: 14px;
+            }
+            .btn-buy-now {
+                width: 100%; /* Full width CTA on mobile */
+                text-align: center;
+                padding: 14px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Explanation Notes Box */
+        .notes-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 30px;
+            border: 1px solid #e0e0e0;
+            max-width: 1050px;
+            width: 100%;
+            font-size: 0.92rem;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .notes-card h3 {
+            color: #212121;
+            margin-bottom: 10px;
+        }
+
+        table.break-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        table.break-table th, table.break-table td {
+            border: 1px solid #e5e7eb;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        table.break-table th {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Real-time Breakpoint State Banner -->
+    <div class="breakpoint-indicator">
+        <span>Current Active Viewport:</span>
+        <span class="breakpoint-tag" id="breakpointLabel">Detecting...</span>
+        <span style="font-size: 0.8rem; color: #94a3b8;" id="windowDimensions"></span>
+    </div>
+
+    <div class="card-container">
+        <!-- Task 1, 2, 3: Flipkart Product Card -->
+        <article class="product-card">
+            <!-- Image Column -->
+            <div class="img-column">
+                <img 
+                    src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80" 
+                    alt="FitTrack Pro Smart Fitness Watch with AMOLED Screen" 
+                    class="product-img"
+                >
+            </div>
+
+            <!-- Details Column -->
+            <div class="details-column">
+                <div>
+                    <div class="brand-badge">Premium Wearables</div>
+                    <h1 class="product-title">FitTrack Apex Pro GPS Smartwatch with AMOLED Display</h1>
+                    
+                    <div class="rating-row">
+                        <span class="rating-badge">★ 4.6</span>
+                        <span class="rating-count">24,591 Ratings & 3,120 Reviews</span>
+                    </div>
+
+                    <div class="price-section">
+                        <span class="current-price">₹4,999</span>
+                        <span class="original-price">₹9,999</span>
+                        <span class="discount-percent">50% off</span>
+                    </div>
+
+                    <p class="product-description">
+                        Features brilliant 1.43" Always-On AMOLED screen, dual-frequency precision GPS, continuous heart rate and SpO2 health tracking, and up to 14 days of battery life on a single fast charge.
+                    </p>
+                </div>
+
+                <div>
+                    <button type="button" class="btn-buy-now">⚡ BUY NOW</button>
+                </div>
+            </div>
+        </article>
+
+        <!-- Task 4: Responsive Testing Notes & Reference Matrix -->
+        <div class="notes-card">
+            <h3>Task 4: Breakpoints & Responsive Behavior Documentation</h3>
+            <table class="break-table">
+                <thead>
+                    <tr>
+                        <th>Device Category</th>
+                        <th>Breakpoint</th>
+                        <th>Layout Direction</th>
+                        <th>Padding & Spacing</th>
+                        <th>Font Size Adjustments</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Desktop (&gt;1200px)</strong></td>
+                        <td>Default / Base</td>
+                        <td>Horizontal (Side-by-side)</td>
+                        <td>32px padding, 32px gap</td>
+                        <td>Title: 1.85rem | Price: 2.1rem</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Laptop (&le;1200px)</strong></td>
+                        <td><code>max-width: 1200px</code></td>
+                        <td>Horizontal (Side-by-side)</td>
+                        <td>26px padding, 24px gap</td>
+                        <td>Title: 1.6rem | Price: 1.85rem</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tablet (&le;900px)</strong></td>
+                        <td><code>max-width: 900px</code></td>
+                        <td>Horizontal (Compact)</td>
+                        <td>20px padding, 20px gap</td>
+                        <td>Title: 1.4rem | Price: 1.6rem</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mobile (&le;600px)</strong></td>
+                        <td><code>max-width: 600px</code></td>
+                        <td><strong>Vertical (Stacked)</strong></td>
+                        <td>16px padding, 16px gap</td>
+                        <td>Title: 1.25rem | Full-width button</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Script to dynamically output active window width for effortless testing -->
+    <script>
+        function updateDimensions() {
+            const width = window.innerWidth;
+            const label = document.getElementById('breakpointLabel');
+            const dimText = document.getElementById('windowDimensions');
+
+            dimText.textContent = `(${width}px wide)`;
+
+            if (width <= 600) {
+                label.textContent = "Mobile (<= 600px: Stacked Vertical)";
+                label.style.backgroundColor = "#ef4444";
+            } else if (width <= 900) {
+                label.textContent = "Tablet (<= 900px: Compact Horizontal)";
+                label.style.backgroundColor = "#f59e0b";
+            } else if (width <= 1200) {
+                label.textContent = "Laptop (<= 1200px: Medium Horizontal)";
+                label.style.backgroundColor = "#10b981";
+            } else {
+                label.textContent = "Desktop (> 1200px: Full Horizontal)";
+                label.style.backgroundColor = "#2874f0";
+            }
+        }
+        window.addEventListener('resize', updateDimensions);
+        updateDimensions();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 10: Bootstrap 5 Core Components</title>
+    <!-- Bootstrap 5.3 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding-bottom: 70px;
+        }
+        .component-card {
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        }
+        /* Spotify theme navbar */
+        .spotify-nav {
+            background-color: #000000 !important;
+            padding: 14px 20px;
+        }
+        .spotify-nav .nav-link {
+            color: #b3b3b3 !important;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+        .spotify-nav .nav-link:hover,
+        .spotify-nav .nav-link.active {
+            color: #1ed760 !important;
+        }
+        /* Carousel height standardization */
+        .carousel-item img {
+            height: 420px;
+            object-fit: cover;
+            filter: brightness(0.75);
+            border-radius: 12px;
+        }
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 10px;
+            padding: 16px 24px;
+            bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================================
+         TASK 1: Bootstrap Navbar (Spotify Theme with Hamburger Collapse)
+         - Home, Playlists, Profile links
+         - Collapses into hamburger menu on mobile (< 992px)
+         ======================================================== -->
+    <nav class="navbar navbar-expand-lg spotify-nav sticky-top">
+        <div class="container">
+            <a class="navbar-brand text-white fw-bold d-flex align-items-center gap-2" href="#">
+                <i class="bi bi-spotify text-success fs-3"></i>
+                <span>Spotify Web</span>
+            </a>
+            
+            <!-- Hamburger button for mobile collapse -->
+            <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#spotifyNavbar" aria-controls="spotifyNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+
+            <!-- Collapsible Menu -->
+            <div class="collapse navbar-collapse" id="spotifyNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="bi bi-house-door me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-music-note-list me-1"></i> Playlists</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-person-circle me-1"></i> Profile</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+
+        <!-- Intro -->
+        <div class="text-center mb-5">
+            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill fw-bold text-uppercase">Session 10</span>
+            <h1 class="fw-bold mt-2">Bootstrap 5 Core Components Showcase</h1>
+            <p class="text-muted">Navbars &bull; Cards &bull; Carousels &bull; Forms &bull; Filter Button Groups</p>
+        </div>
+
+        <!-- ========================================================
+             TASK 5: Food Delivery Filter Buttons (with 'active' state)
+             ======================================================== -->
+        <section class="component-card">
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="badge bg-danger">Task 5</span>
+                <h4 class="mb-0 fw-bold">Food Delivery Category Filters</h4>
+            </div>
+            <p class="text-muted small">Constructed with <code>.btn</code> and <code>.btn-outline-danger</code>. The active state highlights the selected category:</p>
+
+            <div class="d-flex flex-wrap gap-2" id="filterButtonGroup">
+                <button type="button" class="btn btn-outline-danger active px-4 rounded-pill">All Dishes</button>
+                <button type="button" class="btn btn-outline-danger px-4 rounded-pill">🌱 Pure Veg</button>
+                <button type="button" class="btn btn-outline-danger px-4 rounded-pill">🍗 Non-Veg</button>
+                <button type="button" class="btn btn-outline-danger px-4 rounded-pill">🍰 Desserts & Shakes</button>
+                <button type="button" class="btn btn-outline-danger px-4 rounded-pill">🍕 Italian & Fast Food</button>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TASK 3: BookMyShow Movie Carousel with Captions
+             - Cycles through 3 movie posters
+             - Includes caption below each image
+             ======================================================== -->
+        <section class="component-card">
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="badge bg-dark">Task 3</span>
+                <h4 class="mb-0 fw-bold">BookMyShow Featured Movie Carousel</h4>
+            </div>
+            <p class="text-muted small">Built with <code>.carousel .slide</code> and <code>.carousel-caption</code>:</p>
+
+            <div id="movieCarousel" class="carousel slide shadow rounded-3 overflow-hidden" data-bs-ride="carousel">
+                <!-- Carousel Indicators -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#movieCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#movieCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#movieCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+
+                <!-- Carousel Slides -->
+                <div class="carousel-inner">
+                    <!-- Slide 1 -->
+                    <div class="carousel-item active" data-bs-interval="4000">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="Interstellar">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h3 class="fw-bold text-white">Interstellar: 10th Anniversary IMAX Re-Release</h3>
+                            <p class="mb-0 text-light">Experience Christopher Nolan's cosmic masterpiece in breathtaking IMAX 70mm.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="carousel-item" data-bs-interval="4000">
+                        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="Cinema">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h3 class="fw-bold text-white">Dune: Part Two</h3>
+                            <p class="mb-0 text-light">Paul Atreides unites with Chani and the Fremen while seeking vengeance against the conspirators.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="carousel-item" data-bs-interval="4000">
+                        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="Cyberpunk City">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h3 class="fw-bold text-white">Blade Runner 2049</h3>
+                            <p class="mb-0 text-light">A young blade runner's discovery of a long-buried secret leads him to track down former blade runner Rick Deckard.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#movieCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-label="Previous"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#movieCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-label="Next"></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Row with Task 2 (Flipkart Card) & Task 4 (Zomato Review Form) -->
+        <div class="row g-4">
+            
+            <!-- ========================================================
+                 TASK 2: Flipkart Product Card (Bootstrap Card Component)
+                 - Image, Product Name, Price, and 'Buy Now' button
+                 ======================================================== -->
+            <div class="col-lg-5">
+                <section class="component-card h-100">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="badge bg-primary">Task 2</span>
+                        <h4 class="mb-0 fw-bold">Flipkart Product Card</h4>
+                    </div>
+                    <p class="text-muted small">Built with standard <code>.card</code>, <code>.card-img-top</code>, and <code>.card-body</code>:</p>
+
+                    <div class="card border-0 shadow-sm mx-auto" style="max-width: 320px;">
+                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=400&q=80" class="card-img-top rounded-top" alt="Smartwatch" style="height: 220px; object-fit: cover;">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">★ 4.6 (14,230)</span>
+                            <h5 class="card-title fw-bold text-dark">Titan Smart Pro 3</h5>
+                            <p class="card-text text-muted small">AMOLED Retina Display with Bluetooth Calling & Sapphire Glass.</p>
+                            <div class="d-flex align-items-baseline gap-2 mb-3">
+                                <span class="fs-4 fw-bold text-dark">₹5,999</span>
+                                <span class="text-muted text-decoration-line-through small">₹11,999</span>
+                                <span class="text-success fw-bold small">50% off</span>
+                            </div>
+                            <!-- Buy Now Button -->
+                            <button type="button" class="btn btn-warning w-100 fw-bold text-dark shadow-sm">
+                                ⚡ Buy Now
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ========================================================
+                 TASK 4: Zomato Restaurant Review Form (Bootstrap Form)
+                 - Name, Rating (1-5 stars dropdown), Review message textarea, Submit
+                 ======================================================== -->
+            <div class="col-lg-7">
+                <section class="component-card h-100">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="badge bg-danger">Task 4</span>
+                        <h4 class="mb-0 fw-bold">Zomato Restaurant Review Form</h4>
+                    </div>
+                    <p class="text-muted small">Crafted using <code>.form-label</code>, <code>.form-control</code>, and <code>.form-select</code>:</p>
+
+                    <form onsubmit="event.preventDefault(); alert('Review submitted successfully!');">
+                        <!-- Name Field -->
+                        <div class="mb-3">
+                            <label for="reviewUser" class="form-label fw-semibold">Your Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="reviewUser" placeholder="Enter your full name" required>
+                        </div>
+
+                        <!-- Rating Dropdown (1 to 5 Stars) -->
+                        <div class="mb-3">
+                            <label for="reviewRating" class="form-label fw-semibold">Rating <span class="text-danger">*</span></label>
+                            <select class="form-select" id="reviewRating" required>
+                                <option value="" selected disabled>-- Select a Rating (1 to 5 Stars) --</option>
+                                <option value="5">★★★★★ 5 - Exceptional Experience</option>
+                                <option value="4">★★★★☆ 4 - Great Food & Ambience</option>
+                                <option value="3">★★★☆☆ 3 - Average Service</option>
+                                <option value="2">★★☆☆☆ 2 - Below Expectations</option>
+                                <option value="1">★☆☆☆☆ 1 - Terrible Experience</option>
+                            </select>
+                        </div>
+
+                        <!-- Review Textarea -->
+                        <div class="mb-3">
+                            <label for="reviewComment" class="form-label fw-semibold">Review Message <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="reviewComment" rows="3" placeholder="Tell us about the flavors, presentation, and dining ambience..." required minlength="10"></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-danger px-4 fw-bold">
+                            Submit Restaurant Review
+                        </button>
+                    </form>
+                </section>
+            </div>
+
+        </div>
+
+        <!-- Back to Hub -->
+        <div class="text-center mt-5">
+            <a href="../index.html" class="btn btn-outline-secondary fw-bold">&larr; Back to Master Dashboard</a>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Interactive Filter Buttons toggle script -->
+    <script>
+        const filterButtons = document.querySelectorAll('#filterButtonGroup button');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

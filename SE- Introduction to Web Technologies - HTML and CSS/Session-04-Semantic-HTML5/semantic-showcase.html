@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic HTML5 Architecture & Layouts</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --bg-page: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --zomato-red: #e23744;
+            --flipkart-blue: #2874f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 30px 15px;
+            line-height: 1.6;
+        }
+
+        .main-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-box {
+            background: var(--card-bg);
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            padding: 28px;
+            margin-bottom: 40px;
+        }
+
+        .task-title {
+            display: inline-block;
+            background-color: #eef2ff;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        /* ========================================================
+           TASK 1 STYLES: Blog Post Layout
+        ======================================================== */
+        .blog-header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+        }
+
+        .blog-title {
+            margin: 0 0 10px 0;
+            font-size: 1.8rem;
+            color: #0f172a;
+        }
+
+        .blog-nav ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .blog-nav a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .blog-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .blog-article {
+            font-size: 1.05rem;
+            color: #334155;
+        }
+
+        .blog-footer {
+            margin-top: 24px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ========================================================
+           TASK 2 STYLES: Zomato Restaurant Card
+        ======================================================== */
+        .restaurant-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            max-width: 360px;
+            background: #ffffff;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .restaurant-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .restaurant-header {
+            padding: 16px 16px 4px 16px;
+        }
+
+        .restaurant-header h3 {
+            margin: 0;
+            font-size: 1.25rem;
+            color: #111827;
+        }
+
+        .restaurant-body {
+            padding: 0 16px 12px 16px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .restaurant-footer {
+            background-color: #fafafa;
+            border-top: 1px solid var(--border);
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .rating-badge {
+            background-color: #24963f;
+            color: white;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .delivery-time {
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        /* ========================================================
+           TASK 3 STYLES: Flipkart Product Section
+        ======================================================== */
+        .product-section {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            background: #ffffff;
+        }
+
+        .breadcrumb-nav {
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            color: var(--text-muted);
+        }
+
+        .breadcrumb-nav a {
+            color: var(--flipkart-blue);
+            text-decoration: none;
+        }
+
+        .product-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .product-header img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            padding: 8px;
+        }
+
+        .product-header h3 {
+            margin: 0;
+            font-size: 1.4rem;
+            color: #1e293b;
+        }
+
+        .product-article {
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+            color: #475569;
+        }
+
+        .product-footer {
+            margin-top: 18px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            color: #166534;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <header style="text-align: center; margin-bottom: 30px;">
+            <h1 style="color: #0f172a; margin-bottom: 6px;">Semantic HTML5 Showcase</h1>
+            <p style="color: #64748b; margin: 0;">Demonstrating semantic layout tags for optimal accessibility, SEO, and clean code.</p>
+        </header>
+
+        <!-- ====================================================
+             TASK 1: Simple Blog Post Layout
+             Semantic tags: <header>, <nav>, <article>, <footer>
+        ==================================================== -->
+        <div class="section-box">
+            <span class="task-title">Task 1: Semantic Blog Post Layout</span>
+            
+            <!-- Semantic <header> for the blog title and metadata -->
+            <header class="blog-header">
+                <h2 class="blog-title">The Evolution of Frontend Web Architecture</h2>
+                <!-- Semantic <nav> for site navigation links -->
+                <nav class="blog-nav" aria-label="Blog Navigation">
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#explore">Explore</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </nav>
+            </header>
+
+            <!-- Semantic <article> for the independent main post content -->
+            <article class="blog-article">
+                <p>
+                    Modern web development has transitioned from monolithic, table-based layouts to elegant semantic documents. By employing semantic elements such as <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, and <code>&lt;article&gt;</code>, developers communicate meaningful structural intent directly to browsers, screen readers, and search engine crawlers.
+                </p>
+                <p>
+                    This deliberate separation of presentation from content semantics ensures that web applications remain accessible to individuals using assistive technologies while boosting search engine indexing.
+                </p>
+            </article>
+
+            <!-- Semantic <footer> for copyright and author credentials -->
+            <footer class="blog-footer">
+                <p>&copy; 2026 TechPulse Insights. All rights reserved. Published by the Editorial Team.</p>
+            </footer>
+        </div>
+
+        <!-- ====================================================
+             TASK 2: Zomato-Style Restaurant Listing Card
+             Semantic tags: <article> for card, <header> for name, <footer> for rating & time
+        ==================================================== -->
+        <div class="section-box">
+            <span class="task-title">Task 2: Zomato Restaurant Listing Card</span>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0;">Constructed with <code>&lt;article&gt;</code>, <code>&lt;header&gt;</code>, and <code>&lt;footer&gt;</code>.</p>
+
+            <!-- Semantic <article> represents a self-contained restaurant listing -->
+            <article class="restaurant-card">
+                <img 
+                    src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=80" 
+                    alt="The Spice Symphony dining room ambiance"
+                >
+                <!-- Semantic <header> contains the restaurant title -->
+                <header class="restaurant-header">
+                    <h3>The Spice Symphony</h3>
+                </header>
+                <div class="restaurant-body">
+                    <p style="margin: 0;">North Indian, Mughlai, Biryani &bull; ₹800 for two</p>
+                </div>
+                <!-- Semantic <footer> contains rating and delivery metrics -->
+                <footer class="restaurant-footer">
+                    <span class="rating-badge">★ 4.7</span>
+                    <span class="delivery-time">🕒 28 mins delivery</span>
+                </footer>
+            </article>
+        </div>
+
+        <!-- ====================================================
+             TASK 3: Flipkart-Style Product Page Section
+             Semantic tags: <nav> breadcrumb, <header> title & image, <article> details, <footer> warranty
+        ==================================================== -->
+        <div class="section-box">
+            <span class="task-title">Task 3: Flipkart Product Page Section</span>
+
+            <section class="product-section">
+                <!-- Semantic <nav> for category breadcrumbs -->
+                <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+                    <a href="#">Electronics</a> &gt; 
+                    <a href="#">Audio</a> &gt; 
+                    <a href="#">Headphones</a> &gt; 
+                    <span>Sony WH-1000XM5</span>
+                </nav>
+
+                <!-- Semantic <header> for product title and primary image -->
+                <header class="product-header">
+                    <img 
+                        src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80" 
+                        alt="Sony WH-1000XM5 Wireless Noise Cancelling Headphones"
+                    >
+                    <div>
+                        <h3>Sony WH-1000XM5 Wireless Active Noise Cancelling Headphones</h3>
+                        <p style="color: #2874f0; font-weight: 700; font-size: 1.3rem; margin: 8px 0 0 0;">₹26,990 <span style="font-size: 0.9rem; color: #878787; text-decoration: line-through;">₹34,990</span></p>
+                    </div>
+                </header>
+
+                <!-- Semantic <article> for product details, specifications & description -->
+                <article class="product-article">
+                    <h4>Product Highlights & Specifications</h4>
+                    <ul>
+                        <li>Industry-leading Active Noise Cancellation with two processors and 8 microphones.</li>
+                        <li>Magnificent sound quality with the newly developed 30mm driver unit.</li>
+                        <li>Up to 30-hour battery life with 3-minute quick charging for 3 hours of playback.</li>
+                    </ul>
+                </article>
+
+                <!-- Semantic <footer> for warranty, exchange policy & offers -->
+                <footer class="product-footer">
+                    <strong>🛡️ Warranty & Offers:</strong> 1 Year Domestic Brand Warranty | Flat ₹2,000 Instant Discount on HDFC Cards.
+                </footer>
+            </section>
+        </div>
+
+        <!-- Link to Task 4 Refactoring Page -->
+        <div style="text-align: center; margin-top: 15px;">
+            <p style="font-size: 1rem;">
+                Looking for Task 4's Before vs. After code refactor? View the dedicated: 
+                <a href="movie-review-refactor.html" style="color: var(--primary); font-weight: bold; text-decoration: underline;">Movie Review Refactoring Analysis Page &rarr;</a>
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>

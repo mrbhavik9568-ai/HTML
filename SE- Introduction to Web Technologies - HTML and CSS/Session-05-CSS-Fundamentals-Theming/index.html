@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Fundamentals: Inline, Internal & External Styles</title>
+
+    <!-- Task 3 & 4: Link External CSS file -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Task 2: Internal CSS inside <style> tag for Myntra-like offer banner -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,700&display=swap');
+
+        /* Internal CSS specifically for the Myntra Offer Banner */
+        .myntra-banner {
+            font-family: 'Montserrat', sans-serif; /* Custom font family */
+            color: #ffffff;                        /* Custom text color */
+            background: linear-gradient(135deg, #ff3f6c 0%, #ff527b 100%); /* Myntra vibrant pink-red background */
+            padding: 24px 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(255, 63, 108, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .myntra-banner h2 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin: 0 0 8px 0;
+            text-transform: uppercase;
+        }
+
+        .myntra-banner p {
+            font-size: 1.1rem;
+            margin: 0;
+            font-weight: 500;
+            opacity: 0.95;
+        }
+
+        .myntra-coupon {
+            display: inline-block;
+            margin-top: 12px;
+            background-color: #ffffff;
+            color: #ff3f6c;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header style="text-align: center; margin-bottom: 30px;">
+            <h1 style="margin: 0; color: #1e293b;">Session 5: CSS Fundamentals & Selectors</h1>
+            <p style="color: #64748b;">Inline CSS &bull; Internal CSS &bull; External CSS &bull; Class vs. ID Selectors</p>
+        </header>
+
+        <!-- ========================================================
+             TASK 1: Flipkart-style product card with INLINE CSS on title
+             Inline CSS: unique background color & font size on product title only
+             ======================================================== -->
+        <div class="demo-box">
+            <span class="section-label">Task 1: Inline CSS (Flipkart Product Card)</span>
+            
+            <div style="border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; max-width: 380px; background: #ffffff;">
+                <img 
+                    src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=400&q=80" 
+                    alt="Smart Watch" 
+                    style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;"
+                >
+                
+                <!-- Inline CSS applied to title only (unique background color & custom font size) -->
+                <h3 style="background-color: #2874f0; color: #ffffff; font-size: 1.45rem; padding: 8px 12px; border-radius: 6px; margin: 0 0 10px 0; letter-spacing: 0.3px;">
+                    Smart Fitness Watch Pro
+                </h3>
+
+                <p style="color: #6b7280; margin: 0 0 12px 0;">AMOLED Display, Bluetooth Calling, 14-Day Battery.</p>
+                <div style="font-size: 1.25rem; font-weight: bold; color: #111827;">₹3,499</div>
+            </div>
+        </div>
+
+        <!-- ========================================================
+             TASK 2: Myntra Offer Banner with INTERNAL CSS (<style>)
+             Custom font family, text color, and background color
+             ======================================================== -->
+        <div class="demo-box">
+            <span class="section-label">Task 2: Internal CSS (Myntra Offer Banner)</span>
+            
+            <div class="myntra-banner">
+                <h2>End of Season Fashion Sale</h2>
+                <p>Flat 50% - 80% OFF on Top International Brands</p>
+                <div class="myntra-coupon">USE CODE: MYNTRA50</div>
+            </div>
+        </div>
+
+        <!-- ========================================================
+             TASK 3: External CSS for all <button> elements
+             Styled via styles.css: Zomato red, rounded corners, hover effect
+             ======================================================== -->
+        <div class="demo-box">
+            <span class="section-label">Task 3: External CSS (Zomato-Themed Buttons)</span>
+            <p style="color: #64748b; font-size: 0.95rem; margin-top: 0;">
+                All <code>&lt;button&gt;</code> elements are styled globally via linked <code>styles.css</code> with rounded pill corners and red hover transition:
+            </p>
+
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <button type="button">Order Food Online</button>
+                <button type="button">Book a Table</button>
+                <button type="button">Explore Zomato Gold</button>
+            </div>
+        </div>
+
+        <!-- ========================================================
+             TASK 4: Spotify Playlist Selectors
+             Class selector (.playlist-item) & Unique ID selector (#currently-playing)
+             ======================================================== -->
+        <div class="demo-box">
+            <span class="section-label">Task 4: Class (.playlist-item) vs. ID (#currently-playing) Selectors</span>
+            
+            <div class="spotify-playlist">
+                <div class="playlist-header">Top Global Hits - Spotify Web Player</div>
+                
+                <!-- Class selector elements: dark background & white text -->
+                <div class="playlist-item">
+                    <span>1. Blinding Lights - The Weeknd</span>
+                    <span style="color: #b3b3b3;">3:20</span>
+                </div>
+
+                <!-- Unique ID selector: highlights currently playing song with green background -->
+                <div class="playlist-item" id="currently-playing">
+                    <span>▶ 2. Starboy - The Weeknd, Daft Punk</span>
+                    <span class="playing-badge">Now Playing</span>
+                </div>
+
+                <div class="playlist-item">
+                    <span>3. Shape of You - Ed Sheeran</span>
+                    <span style="color: #b3b3b3;">3:53</span>
+                </div>
+
+                <div class="playlist-item">
+                    <span>4. As It Was - Harry Styles</span>
+                    <span style="color: #b3b3b3;">2:47</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Link to Task 5: BookMyShow Movie Detail Page with Dark Mode Switch -->
+        <div class="demo-box" style="text-align: center; background: #eef2ff; border: 1px dashed #6366f1;">
+            <span class="section-label" style="background: #4f46e5; color: white;">Task 5: Movie Detail Page with Light/Dark Mode Switch</span>
+            <p style="color: #3730a3; margin: 10px 0 16px 0; font-size: 1.05rem;">
+                Experience the live interactive BookMyShow movie details page with internal CSS themes and JavaScript toggle:
+            </p>
+            <a href="bookmyshow-darkmode.html" style="text-decoration: none;">
+                <button type="button" style="background-color: #4f46e5;">Open BookMyShow Dark Mode Demo &rarr;</button>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

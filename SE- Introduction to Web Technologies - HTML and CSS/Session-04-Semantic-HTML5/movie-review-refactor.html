@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 4: Movie Review Semantic Refactoring</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header.page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 24px;
+            border-top: 5px solid #cbd5e1;
+        }
+
+        .panel.bad {
+            border-top-color: #ef4444;
+        }
+
+        .panel.good {
+            border-top-color: #10b981;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .code-block {
+            background-color: #1e293b;
+            color: #f8fafc;
+            padding: 16px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            line-height: 1.4;
+        }
+
+        .analysis-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .analysis-card h3 {
+            margin-top: 0;
+            color: #1e293b;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .badge-red {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-green {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 10px 14px;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        a.back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="semantic-showcase.html" class="back-link">&larr; Back to Semantic Showcase</a>
+
+        <header class="page-header">
+            <h1>Session 4 - Task 4: Semantic Refactoring</h1>
+            <p>Transforming non-semantic &ldquo;div soup&rdquo; into meaningful, accessible Semantic HTML5 markup.</p>
+        </header>
+
+        <div class="comparison-grid">
+            <!-- BEFORE: Non-semantic Markup -->
+            <div class="panel bad">
+                <h2><span class="badge badge-red">Before</span> Non-Semantic (Div Soup)</h2>
+                <p style="color: #64748b; font-size: 0.9rem;">Using only uninformative <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> tags:</p>
+                
+                <pre class="code-block">&lt;!-- NON-SEMANTIC CODE --&gt;
+&lt;div class="movie-box"&gt;
+    &lt;div class="header-part"&gt;
+        &lt;span class="title"&gt;Oppenheimer (2023)&lt;/span&gt;
+        &lt;span class="director"&gt;Directed by Christopher Nolan&lt;/span&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="nav-links"&gt;
+        &lt;span class="link"&gt;&lt;a href="#overview"&gt;Overview&lt;/a&gt;&lt;/span&gt;
+        &lt;span class="link"&gt;&lt;a href="#cast"&gt;Cast&lt;/a&gt;&lt;/span&gt;
+        &lt;span class="link"&gt;&lt;a href="#ratings"&gt;Critics&lt;/a&gt;&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="content-body"&gt;
+        &lt;div class="paragraph"&gt;
+            A cinematic masterwork of tension, moral conflict,
+            and historical gravity. Cillian Murphy's performance
+            anchors every breathtaking sequence.
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="bottom-part"&gt;
+        &lt;span class="rating"&gt;Rating: 9.3/10&lt;/span&gt;
+        &lt;span class="copy"&gt;&copy; 2026 FilmCritique Hub&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre>
+            </div>
+
+            <!-- AFTER: Semantic HTML5 Markup -->
+            <div class="panel good">
+                <h2><span class="badge badge-green">After</span> Semantic HTML5 Refactored</h2>
+                <p style="color: #64748b; font-size: 0.9rem;">Using <code>&lt;article&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, and <code>&lt;footer&gt;</code>:</p>
+                
+                <pre class="code-block">&lt;!-- SEMANTIC HTML5 REFACTORED --&gt;
+&lt;article class="movie-review"&gt;
+    &lt;!-- Meaningful landmark header --&gt;
+    &lt;header&gt;
+        &lt;h2&gt;Oppenheimer (2023)&lt;/h2&gt;
+        &lt;p class="director"&gt;Directed by Christopher Nolan&lt;/p&gt;
+    &lt;/header&gt;
+    
+    &lt;!-- Landmark navigation element --&gt;
+    &lt;nav aria-label="Review Sections"&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="#overview"&gt;Overview&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#cast"&gt;Cast&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#ratings"&gt;Critics&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+
+    &lt;!-- Main content section with paragraphs --&gt;
+    &lt;section class="review-content"&gt;
+        &lt;p&gt;
+            A cinematic masterwork of tension, moral conflict,
+            and historical gravity. Cillian Murphy's performance
+            anchors every breathtaking sequence.
+        &lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Meaningful landmark footer --&gt;
+    &lt;footer&gt;
+        &lt;data value="9.3" class="rating"&gt;Rating: &lt;strong&gt;9.3/10&lt;/strong&gt;&lt;/data&gt;
+        &lt;small>&copy; 2026 FilmCritique Hub&lt;/small&gt;
+    &lt;/footer&gt;
+&lt;/article&gt;</pre>
+            </div>
+        </div>
+
+        <!-- In-depth SEO and Accessibility Analysis -->
+        <div class="analysis-card">
+            <h3>Why Refactoring to Semantic Tags Matters</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Old Non-Semantic Tag</th>
+                        <th>New Semantic Tag</th>
+                        <th>Accessibility (a11y) Benefit</th>
+                        <th>SEO & Machine Readability Benefit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;div class="movie-box"&gt;</code></td>
+                        <td><code>&lt;article&gt;</code></td>
+                        <td>Screen readers identify this as a standalone, syndicatable piece of content.</td>
+                        <td>Search engines index the review as an independent document or rich card snippet.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;div class="header-part"&gt;</code></td>
+                        <td><code>&lt;header&gt;</code> + <code>&lt;h2&gt;</code></td>
+                        <td>Screen reader users can jump straight to headings using keyboard shortcuts (e.g. `H`).</td>
+                        <td>Google's crawler extracts the main keyword title from proper heading hierarchy.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;div class="nav-links"&gt;</code></td>
+                        <td><code>&lt;nav&gt;</code> + <code>&lt;ul&gt;</code></td>
+                        <td>Announced as a navigation landmark; users can skip links or navigate list items.</td>
+                        <td>Helps bots crawl deep internal links and understand site architecture.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;div class="bottom-part"&gt;</code></td>
+                        <td><code>&lt;footer&gt;</code></td>
+                        <td>Clearly delineates metadata, rating, and copyrights from the narrative body.</td>
+                        <td>Prevents disclaimer or copyright text from diluting article content keywords.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

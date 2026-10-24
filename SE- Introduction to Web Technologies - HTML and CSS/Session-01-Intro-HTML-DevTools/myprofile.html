@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <style>
+        /* Base page styling for a clean presentation */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            max-width: 400px;
+            width: 100%;
+            padding: 30px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* Profile image styling */
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #4f46e5;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+            margin-bottom: 16px;
+        }
+
+        /* Target element for DevTools live styling (Task 3) */
+        h1 {
+            color: #1f2937;
+            font-size: 1.75rem;
+            margin: 0 0 10px 0;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        p {
+            color: #4b5563;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .devtools-hint {
+            margin-top: 24px;
+            padding: 12px;
+            background: #eef2ff;
+            border-left: 4px solid #4f46e5;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #3730a3;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        <!-- Profile Picture (Task 2: img tag) -->
+        <img 
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" 
+            alt="Profile Picture of Alex Carter" 
+            class="profile-img"
+        >
+
+        <!-- Name (Task 2 & 3: h1 tag - Change background color live in DevTools) -->
+        <h1 id="user-name">Alex Carter</h1>
+
+        <!-- Short Bio (Task 2: p tag) -->
+        <p>Passionate Web Developer & UI Designer. Exploring frontend technologies, crafting delightful user experiences, and learning modern HTML & CSS!</p>
+
+        <!-- DevTools live-testing reminder for Task 3 -->
+        <div class="devtools-hint">
+            <strong>Task 3 DevTools Tip:</strong><br>
+            Right-click on the name "Alex Carter", choose <em>Inspect</em>, and in the <strong>Styles</strong> panel add: <code>background-color: gold;</code> or <code>#4f46e5; color: white;</code>
+        </div>
+    </div>
+
+</body>
+</html>

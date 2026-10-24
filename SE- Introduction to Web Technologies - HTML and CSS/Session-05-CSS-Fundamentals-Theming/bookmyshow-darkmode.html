@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookMyShow - Movie Details (Light / Dark Mode Toggle)</title>
+    
+    <!-- Task 5: Internal CSS for Light and Dark mode themes -->
+    <style>
+        /* ========================================================
+           LIGHT MODE THEME (Default)
+        ======================================================== */
+        :root {
+            --bms-red: #f84464;
+            --bms-red-hover: #d63351;
+            
+            /* Light theme variables */
+            --bg-body: #f5f5fa;
+            --bg-card: #ffffff;
+            --text-heading: #1a1a1a;
+            --text-body: #333333;
+            --text-muted: #666666;
+            --border-color: #e5e7eb;
+            --tag-bg: #f2f2f2;
+            --tag-text: #222222;
+            --header-bg: #ffffff;
+            --box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ========================================================
+           DARK MODE THEME (Triggered when .dark-mode is on <body>)
+        ======================================================== */
+        body.dark-mode {
+            --bg-body: #121212;
+            --bg-card: #1f1f23;
+            --text-heading: #ffffff;
+            --text-body: #e0e0e0;
+            --text-muted: #9e9e9e;
+            --border-color: #2e2e33;
+            --tag-bg: #2a2a30;
+            --tag-text: #e0e0e0;
+            --header-bg: #1a1a1d;
+            --box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Base styles using CSS custom properties for seamless transitions */
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-body);
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-height: 100vh;
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            background-color: var(--header-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .brand {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--bms-red);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle-btn {
+            background-color: var(--tag-bg);
+            color: var(--text-heading);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .theme-toggle-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        /* Movie Container Card */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .movie-card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: var(--box-shadow);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            display: flex;
+            flex-direction: row;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .movie-card {
+                flex-direction: column;
+            }
+        }
+
+        .poster-col {
+            flex: 0 0 320px;
+            position: relative;
+        }
+
+        .poster-img {
+            width: 100%;
+            height: 100%;
+            min-height: 420px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .details-col {
+            flex: 1;
+            padding: 35px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        h1 {
+            color: var(--text-heading);
+            font-size: 2rem;
+            margin: 0 0 10px 0;
+            transition: color 0.3s ease;
+        }
+
+        .rating-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--tag-bg);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 16px;
+            width: fit-content;
+        }
+
+        .star-icon {
+            color: #f59e0b;
+        }
+
+        .tags-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .tag {
+            background-color: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .meta-info {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+
+        .synopsis {
+            color: var(--text-body);
+            line-height: 1.6;
+            font-size: 1rem;
+            margin-bottom: 24px;
+        }
+
+        /* Action Buttons */
+        .btn-book {
+            background-color: var(--bms-red);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 28px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(248, 68, 100, 0.35);
+            transition: background-color 0.2s ease, transform 0.1s;
+            width: fit-content;
+        }
+
+        .btn-book:hover {
+            background-color: var(--bms-red-hover);
+            transform: translateY(-2px);
+        }
+
+        .nav-back {
+            display: inline-block;
+            margin-bottom: 16px;
+            color: var(--bms-red);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header with Theme Toggle -->
+    <header class="navbar">
+        <a href="#" class="brand">book<span style="color: #ffffff; background: var(--bms-red); padding: 2px 6px; border-radius: 4px; margin-left: 2px;">my</span>show</a>
+        
+        <!-- Toggle button triggers JavaScript -->
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">
+            <span id="themeIcon">🌙</span> 
+            <span id="themeLabel">Switch to Dark Mode</span>
+        </button>
+    </header>
+
+    <div class="container">
+        <a href="index.html" class="nav-back">&larr; Back to Session 5 Overview</a>
+
+        <!-- Movie Detail Card -->
+        <article class="movie-card">
+            <div class="poster-col">
+                <img 
+                    src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80" 
+                    alt="Interstellar Cinema Poster" 
+                    class="poster-img"
+                >
+            </div>
+
+            <div class="details-col">
+                <div>
+                    <h1>Interstellar: IMAX Special Edition</h1>
+                    
+                    <div class="rating-box">
+                        <span class="star-icon">★</span>
+                        <span>9.2/10</span>
+                        <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">(248.5K Votes)</span>
+                    </div>
+
+                    <div class="tags-row">
+                        <span class="tag">2D, IMAX 2D</span>
+                        <span class="tag">English, Hindi</span>
+                        <span class="tag">Sci-Fi, Adventure, Drama</span>
+                    </div>
+
+                    <div class="meta-info">
+                        <span>2h 49m &bull; UA &bull; 7 Nov, 2014</span>
+                    </div>
+
+                    <p class="synopsis">
+                        When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot, Joseph Cooper, is tasked to pilot a spacecraft, along with a team of researchers, to find a new planet for humans through a newly discovered wormhole near Saturn.
+                    </p>
+                </div>
+
+                <div>
+                    <button type="button" class="btn-book">Book Tickets</button>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <!-- JavaScript to toggle 'dark-mode' class on <body> -->
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            const themeLabel = document.getElementById('themeLabel');
+
+            // Toggle .dark-mode class on the body tag
+            body.classList.toggle('dark-mode');
+
+            // Update button label and icon based on current state
+            if (body.classList.contains('dark-mode')) {
+                themeIcon.textContent = '☀️';
+                themeLabel.textContent = 'Switch to Light Mode';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeLabel.textContent = 'Switch to Dark Mode';
+            }
+        }
+    </script>
+
+</body>
+</html>

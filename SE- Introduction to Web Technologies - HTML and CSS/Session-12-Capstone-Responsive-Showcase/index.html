@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aria Vance | Official Music Artist & Merchandise</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ========================================================
+         TASK 4: Sticky Navigation Bar at Top
+         - Bootstrap navbar with sticky-top class
+         - Links: Home, About, Music, Merch, Contact
+         ======================================================== -->
+    <nav class="navbar navbar-expand-lg artist-nav sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-white d-flex align-items-center gap-2" href="#home">
+                <i class="bi bi-disc text-primary fs-3"></i>
+                <span style="letter-spacing: 1px;">ARIA VANCE</span>
+            </a>
+
+            <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#artistNavbar" aria-controls="artistNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="artistNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#playlists">Playlists</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#merch">Store</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <a href="#playlists" class="btn btn-outline-primary btn-sm ms-lg-3 px-3 py-2 fw-semibold rounded-pill">
+                    <i class="bi bi-spotify me-1"></i> Stream Music
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================================
+         TASK 1: Static Landing Page for Music Artist
+         - Profile image
+         - Short biography
+         - 3 Social media buttons styled with Bootstrap icons
+         ======================================================== -->
+    <header class="hero-section text-center" id="home">
+        <div class="container">
+            <!-- Profile Image -->
+            <img 
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" 
+                alt="Aria Vance Portrait" 
+                class="artist-avatar mb-4"
+            >
+
+            <h1 class="display-4 fw-bold text-white mb-2">Aria Vance</h1>
+            <p class="text-primary fw-semibold fs-5 mb-3">Electronic & Synthwave Music Producer &bull; Los Angeles, CA</p>
+
+            <!-- Short Bio -->
+            <p class="text-secondary mx-auto lead" style="max-width: 650px;" id="about">
+                Fusing nostalgic 80s analog synthesizers with modern cyberpunk beats and ambient vocals. Winner of Indie Electronic Artist of the Year 2025, with over 150 million worldwide streams.
+            </p>
+
+            <!-- 3 Social Media Buttons with Bootstrap Icons -->
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <a href="https://spotify.com" target="_blank" class="social-icon-btn bg-success text-white shadow-sm" title="Listen on Spotify">
+                    <i class="bi bi-spotify"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank" class="social-icon-btn bg-danger text-white shadow-sm" title="Follow on Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://youtube.com" target="_blank" class="social-icon-btn bg-danger-subtle text-danger shadow-sm" title="Watch on YouTube">
+                    <i class="bi bi-youtube"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container py-5">
+
+        <!-- ========================================================
+             TASK 2: 3 Featured Playlists (Bootstrap Grid)
+             - Arranged in a responsive row (col-md-4)
+             - Cover image, playlist name, and 'Listen Now' button
+             ======================================================== -->
+        <section class="mb-5 pb-4" id="playlists">
+            <div class="d-flex justify-content-between align-items-end mb-4">
+                <div>
+                    <span class="badge bg-primary text-uppercase px-3 py-2 rounded-pill fw-bold">Task 2 &bull; Spotify Grid</span>
+                    <h2 class="fw-bold text-white mt-2 mb-0">Featured Playlists</h2>
+                </div>
+                <a href="#" class="text-secondary text-decoration-none small">Explore All On Spotify &rarr;</a>
+            </div>
+
+            <div class="row g-4">
+                <!-- Playlist 1 -->
+                <div class="col-md-4">
+                    <div class="dark-card h-100 d-flex flex-column">
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80" alt="Neon Dreams Cover" class="playlist-cover">
+                        <div class="p-3 d-flex flex-column flex-grow-1">
+                            <span class="badge bg-primary-subtle text-primary w-auto align-self-start mb-2">42 Tracks &bull; 2h 15m</span>
+                            <h4 class="fw-bold text-white mb-2">Neon Dreams: Cyber Nights</h4>
+                            <p class="text-secondary small mb-3">Midnight cruising soundtrack featuring downtempo synthwave and retro analog beats.</p>
+                            <a href="#" class="btn btn-primary w-100 mt-auto fw-bold py-2">
+                                <i class="bi bi-play-fill me-1"></i> Listen Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Playlist 2 -->
+                <div class="col-md-4">
+                    <div class="dark-card h-100 d-flex flex-column">
+                        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80" alt="Midnight Horizon Cover" class="playlist-cover">
+                        <div class="p-3 d-flex flex-column flex-grow-1">
+                            <span class="badge bg-success-subtle text-success w-auto align-self-start mb-2">35 Tracks &bull; 1h 48m</span>
+                            <h4 class="fw-bold text-white mb-2">Midnight Horizon (Live)</h4>
+                            <p class="text-secondary small mb-3">Recorded live at Tokyo CyberFest with immersive 3D spatial audio mastering.</p>
+                            <a href="#" class="btn btn-primary w-100 mt-auto fw-bold py-2">
+                                <i class="bi bi-play-fill me-1"></i> Listen Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Playlist 3 -->
+                <div class="col-md-4">
+                    <div class="dark-card h-100 d-flex flex-column">
+                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" alt="Acoustic Rewind Cover" class="playlist-cover">
+                        <div class="p-3 d-flex flex-column flex-grow-1">
+                            <span class="badge bg-info-subtle text-info w-auto align-self-start mb-2">28 Tracks &bull; 1h 30m</span>
+                            <h4 class="fw-bold text-white mb-2">Acoustic Rewind & Chill</h4>
+                            <p class="text-secondary small mb-3">Intimate, stripped-back piano and acoustic guitar acoustic interpretations.</p>
+                            <a href="#" class="btn btn-primary w-100 mt-auto fw-bold py-2">
+                                <i class="bi bi-play-fill me-1"></i> Listen Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TASK 3: Flipkart-Style Product Showcase Section
+             - Four product cards in a row using Bootstrap card components
+             - Task 3 Requirement: Collapses to 2 cards per row on mobile (col-6 col-md-3)
+             ======================================================== -->
+        <section class="mb-5 pb-4" id="merch">
+            <div class="d-flex justify-content-between align-items-end mb-4">
+                <div>
+                    <span class="badge bg-warning text-dark text-uppercase px-3 py-2 rounded-pill fw-bold">Task 3 &bull; Store Showcase</span>
+                    <h2 class="fw-bold text-white mt-2 mb-0">Official Artist Merchandise</h2>
+                </div>
+                <span class="text-secondary small">Responsive: 4 on Desktop &bull; 2 on Mobile (col-6 col-md-3)</span>
+            </div>
+
+            <div class="row g-3 g-md-4">
+                <!-- Product 1 (col-6 col-md-3) -->
+                <div class="col-6 col-md-3">
+                    <div class="dark-card h-100 p-2 p-md-3 d-flex flex-column">
+                        <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=400&q=80" alt="Tour Hoodie" class="merch-cover rounded">
+                        <div class="pt-2 d-flex flex-column flex-grow-1">
+                            <h6 class="fw-bold text-white mb-1">Aria World Tour Oversized Hoodie</h6>
+                            <span class="text-muted small mb-2">100% Organic Cotton</span>
+                            <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top border-secondary-subtle">
+                                <span class="fw-bold text-primary">₹2,499</span>
+                                <button type="button" class="btn btn-sm btn-outline-primary">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 (col-6 col-md-3) -->
+                <div class="col-6 col-md-3">
+                    <div class="dark-card h-100 p-2 p-md-3 d-flex flex-column">
+                        <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=400&q=80" alt="Vinyl LP" class="merch-cover rounded">
+                        <div class="pt-2 d-flex flex-column flex-grow-1">
+                            <h6 class="fw-bold text-white mb-1">Neon Dreams Limited Vinyl LP</h6>
+                            <span class="text-muted small mb-2">Collector's Edition</span>
+                            <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top border-secondary-subtle">
+                                <span class="fw-bold text-primary">₹3,299</span>
+                                <button type="button" class="btn btn-sm btn-outline-primary">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 (col-6 col-md-3) -->
+                <div class="col-6 col-md-3">
+                    <div class="dark-card h-100 p-2 p-md-3 d-flex flex-column">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" alt="Headphones" class="merch-cover rounded">
+                        <div class="pt-2 d-flex flex-column flex-grow-1">
+                            <h6 class="fw-bold text-white mb-1">Studio Tuned Audio Headphones</h6>
+                            <span class="text-muted small mb-2">Signature EQ Profile</span>
+                            <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top border-secondary-subtle">
+                                <span class="fw-bold text-primary">₹7,999</span>
+                                <button type="button" class="btn btn-sm btn-outline-primary">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 (col-6 col-md-3) -->
+                <div class="col-6 col-md-3">
+                    <div class="dark-card h-100 p-2 p-md-3 d-flex flex-column">
+                        <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=400&q=80" alt="Cap" class="merch-cover rounded">
+                        <div class="pt-2 d-flex flex-column flex-grow-1">
+                            <h6 class="fw-bold text-white mb-1">Cyber Embroidered Snapback Cap</h6>
+                            <span class="text-muted small mb-2">Adjustable Strapback</span>
+                            <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top border-secondary-subtle">
+                                <span class="fw-bold text-primary">₹999</span>
+                                <button type="button" class="btn btn-sm btn-outline-primary">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================
+         TASK 5: Cohesive Footer with Instagram-style Social Icons
+         - Bootstrap utility classes for cohesive color scheme
+         ======================================================== -->
+    <footer class="artist-footer text-center" id="contact">
+        <div class="container">
+            <!-- Footer Branding -->
+            <div class="mb-3">
+                <span class="fs-4 fw-bold text-white" style="letter-spacing: 1px;">ARIA VANCE MUSIC</span>
+                <p class="text-secondary small mt-1">Management & Bookings: contact@ariavancemusic.com</p>
+            </div>
+
+            <!-- Instagram-Style Social Icons Row -->
+            <div class="d-flex justify-content-center gap-4 mb-4">
+                <a href="https://instagram.com" target="_blank" class="footer-social-icon" title="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="https://spotify.com" target="_blank" class="footer-social-icon" title="Spotify"><i class="bi bi-spotify"></i></a>
+                <a href="https://youtube.com" target="_blank" class="footer-social-icon" title="YouTube"><i class="bi bi-youtube"></i></a>
+                <a href="https://tiktok.com" target="_blank" class="footer-social-icon" title="TikTok"><i class="bi bi-tiktok"></i></a>
+                <a href="https://twitter.com" target="_blank" class="footer-social-icon" title="Twitter / X"><i class="bi bi-twitter-x"></i></a>
+            </div>
+
+            <div class="border-top border-secondary-subtle pt-3 text-secondary small">
+                <p class="mb-0">&copy; 2026 Aria Vance Records &bull; Capstone Session 12 &bull; Built with Bootstrap 5.3.</p>
+                <a href="../index.html" class="text-primary text-decoration-none fw-bold mt-2 d-inline-block">&larr; Back to Master Curriculum Hub</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

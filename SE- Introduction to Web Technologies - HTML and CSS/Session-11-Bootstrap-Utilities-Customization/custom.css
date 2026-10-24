@@ -1,0 +1,36 @@
+/* ==========================================================================
+   SESSION 11: custom.css
+   Linked AFTER Bootstrap 5.3 CSS to override default rules
+   ========================================================================== */
+
+/* Task 4: Override Bootstrap's default primary button color (#0d6efd) 
+   with an exclusive custom cinema crimson tone (#f84464) 
+*/
+.btn-primary {
+    background-color: #f84464 !important;
+    border-color: #f84464 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 14px rgba(248, 68, 100, 0.35);
+    transition: all 0.25s ease-in-out;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #d63351 !important;
+    border-color: #d63351 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(214, 51, 81, 0.45);
+}
+
+.btn-primary:active {
+    background-color: #b82540 !important;
+    border-color: #b82540 !important;
+    transform: translateY(0);
+}
+
+/* Subtle transitions for theme toggle */
+#themeContainer {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}

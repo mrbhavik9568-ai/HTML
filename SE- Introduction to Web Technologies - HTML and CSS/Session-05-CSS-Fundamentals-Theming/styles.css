@@ -1,0 +1,135 @@
+/* ========================================================
+   SESSION 5: styles.css (External Stylesheet)
+   ======================================================== */
+
+/* Global reset for clean rendering */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #f3f4f6;
+    margin: 0;
+    padding: 30px 15px;
+    color: #111827;
+}
+
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.demo-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.section-label {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background-color: #e0e7ff;
+    color: #4338ca;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+/* ========================================================
+   TASK 3: External CSS for all <button> elements
+   - Zomato-inspired color (#e23744)
+   - Rounded corners
+   - Hover effect changing background color
+   ======================================================== */
+button {
+    background-color: #e23744; /* Zomato signature red */
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px; /* Rounded pill corners */
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(226, 55, 68, 0.3);
+    transition: all 0.25s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+button:hover {
+    background-color: #b91c1c; /* Darker red on hover */
+    box-shadow: 0 6px 16px rgba(185, 28, 28, 0.45);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* ========================================================
+   TASK 4: Spotify Playlist Selectors
+   - Class selector '.playlist-item' with dark background & white text
+   - Unique ID selector '#currently-playing' for highlighted song
+   ======================================================== */
+.spotify-playlist {
+    background-color: #121212;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.playlist-header {
+    color: #b3b3b3;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+/* Class Selector: Applies to all playlist items */
+.playlist-item {
+    background-color: #181818;
+    color: #ffffff;
+    padding: 14px 18px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.playlist-item:hover {
+    background-color: #282828;
+}
+
+/* Unique ID Selector: Overrides default item to highlight currently playing song */
+#currently-playing {
+    background-color: #1db954; /* Spotify green */
+    color: #000000;
+    font-weight: 700;
+    border-left: 6px solid #ffffff;
+    box-shadow: 0 4px 15px rgba(29, 185, 84, 0.35);
+}
+
+#currently-playing:hover {
+    background-color: #1ed760;
+}
+
+.playing-badge {
+    background-color: #000000;
+    color: #1db954;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}

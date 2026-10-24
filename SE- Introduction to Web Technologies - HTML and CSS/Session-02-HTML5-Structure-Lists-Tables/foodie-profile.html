@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Foodie Profile</title>
+    <style>
+        :root {
+            --primary: #e23744; /* Zomato signature red */
+            --primary-dark: #cb202d;
+            --text-dark: #1c1c1c;
+            --text-muted: #696969;
+            --bg-light: #fafafa;
+            --card-bg: #ffffff;
+            --border-color: #e8e8e8;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            padding: 40px;
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: var(--text-dark);
+            font-size: 1.4rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary);
+            padding-left: 12px;
+        }
+
+        p {
+            color: #333;
+            font-size: 1.05rem;
+        }
+
+        /* Lists styling */
+        ul, ol {
+            padding-left: 24px;
+            margin-bottom: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        /* Clickable Hero Image (Task 4) */
+        .dish-image-wrapper {
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .dish-image-wrapper a {
+            display: inline-block;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .dish-image-wrapper a:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(226, 55, 68, 0.25);
+        }
+
+        .dish-image-wrapper img {
+            display: block;
+            width: 100%;
+            max-width: 600px;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .caption {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        /* Comparison Table (Task 5) */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        thead {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        th, td {
+            padding: 14px 18px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #fdfdfd;
+        }
+
+        tbody tr:hover {
+            background-color: #fff5f5;
+        }
+
+        .badge-rating {
+            background-color: #24963f;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Task 1: Title and Main Header -->
+        <header>
+            <h1>My Foodie Profile</h1>
+            <p>Welcome to my culinary journey! Exploring flavors, artisanal dishes, and unforgettable dining memories.</p>
+        </header>
+
+        <!-- Task 2: Headings & Paragraphs Introducing Food Lover Story -->
+        <section>
+            <h2>About My Culinary Passion</h2>
+            <p>
+                Hello there! I am an avid gastronomy enthusiast with a passionate appetite for authentic culinary traditions. 
+                My all-time favorite cuisine is <strong>Authentic North Indian & Mughlai</strong>, renowned for its slow-cooked gravies, rich saffron aromas, fragrant basmati rice, and wood-fired tandoor breads.
+            </p>
+
+            <h2>My Best Meal Story</h2>
+            <p>
+                My most unforgettable meal occurred on a rainy evening at a heritage haveli in Old Delhi. I tasted slow-cooked <em>Dum Pukht Biryani</em> layered with tender caramelized onions, paired with velvety Dal Makhani simmered overnight over hot charcoal. Each spoonful offered an explosion of whole spices, smoky aroma, and buttery warmth that permanently elevated my dining standards.
+            </p>
+        </section>
+
+        <!-- Task 4: Clickable Image of Favorite Dish with target="_blank" -->
+        <section>
+            <h2>My Favorite Dish: Dum Pukht Biryani</h2>
+            <div class="dish-image-wrapper">
+                <!-- Clickable Image opens official Biryani culinary page in new tab -->
+                <a href="https://en.wikipedia.org/wiki/Biryani" target="_blank" rel="noopener noreferrer" title="Click to learn more about Biryani">
+                    <img 
+                        src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80" 
+                        alt="Royal Aromatic Dum Biryani Garnished with Fried Onions and Mint"
+                    >
+                </a>
+                <p class="caption">👆 Click the photo to open the culinary story in a new tab (target="_blank")</p>
+            </div>
+        </section>
+
+        <!-- Task 3: Unordered list of top 5 dishes & Numbered list of 3 restaurants -->
+        <section>
+            <h2>Top 5 Favorite Dishes (Zomato Favorites)</h2>
+            <ul>
+                <li><strong>Dum Pukht Hyderabadi Biryani:</strong> Fragrant long-grain basmati with marinated spices.</li>
+                <li><strong>Butter Garlic Naan with Paneer Lababdar:</strong> Fluffy bread with rich tomato-cashew sauce.</li>
+                <li><strong>Neapolitan Wood-Fired Margherita Pizza:</strong> Fresh buffalo mozzarella, San Marzano tomatoes, and basil.</li>
+                <li><strong>Steamed Dim Sums with Chili Crisp:</strong> Delicate parcels packed with fresh garden vegetables.</li>
+                <li><strong>Crispy Belgian Waffle:</strong> Topped with dark chocolate ganache and hazelnut praline.</li>
+            </ul>
+
+            <h2>3 Restaurants I Want to Try Next</h2>
+            <ol>
+                <li><strong>Bukhara (ITC Maurya, New Delhi):</strong> Renowned worldwide for its legendary Dal Bukhara and rustic tandoori platters.</li>
+                <li><strong>Indian Accent (The Lodhi, New Delhi):</strong> World-famous contemporary Indian fine dining by Chef Manish Mehrotra.</li>
+                <li><strong>Trishna (Mumbai):</strong> Celebrated coastal seafood destination famous for garlic butter crab and coastal curries.</li>
+            </ol>
+        </section>
+
+        <!-- Task 5: Food Delivery Apps Comparison Table -->
+        <section>
+            <h2>Food Delivery Apps Comparison</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>App Name</th>
+                            <th>Delivery Charges</th>
+                            <th>Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Zomato</strong></td>
+                            <td>₹35 - ₹60 (Free with Gold)</td>
+                            <td><span class="badge-rating">★ 4.6 / 5.0</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Swiggy</strong></td>
+                            <td>₹30 - ₹55 (Free with Swiggy One)</td>
+                            <td><span class="badge-rating">★ 4.5 / 5.0</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Uber Eats</strong></td>
+                            <td>₹40 - ₹70 (Varies by location)</td>
+                            <td><span class="badge-rating">★ 4.3 / 5.0</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>

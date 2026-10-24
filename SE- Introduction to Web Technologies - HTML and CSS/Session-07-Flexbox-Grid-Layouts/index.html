@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 7: Modern CSS Layouts - Flexbox & CSS Grid</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <header style="text-align: center; margin-bottom: 40px;">
+            <h1 style="font-size: 2.2rem; color: #ffffff; margin-bottom: 8px;">Session 7: Flexbox & CSS Grid Layouts</h1>
+            <p style="color: #94a3b8;">Demonstrating justify-content, align-items, CSS Grid columns & responsive breakpoints.</p>
+        </header>
+
+        <!-- ========================================================
+             TASK 1: Flexbox App Icons Bar (justify-content)
+             ======================================================== -->
+        <section class="section-box">
+            <span class="badge-tag">Task 1: Flexbox justify-content</span>
+            <h2>Favorite Apps Bar</h2>
+            <p class="desc">A Flexbox row using <code>justify-content: space-between</code> for clean, equal horizontal spacing across all 4 apps:</p>
+
+            <div class="social-icons-container">
+                <!-- Instagram -->
+                <a href="https://instagram.com" target="_blank" class="app-icon-card">
+                    <div class="icon-img-wrap" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);">
+                        <img src="https://images.unsplash.com/photo-1611262588024-d12430b98920?auto=format&fit=crop&w=120&q=80" alt="Instagram">
+                    </div>
+                    <span class="app-name">Instagram</span>
+                </a>
+
+                <!-- WhatsApp -->
+                <a href="https://whatsapp.com" target="_blank" class="app-icon-card">
+                    <div class="icon-img-wrap" style="background: #25d366;">
+                        <img src="https://images.unsplash.com/photo-1614680376593-902f749f7ffc?auto=format&fit=crop&w=120&q=80" alt="WhatsApp">
+                    </div>
+                    <span class="app-name">WhatsApp</span>
+                </a>
+
+                <!-- Zomato -->
+                <a href="https://zomato.com" target="_blank" class="app-icon-card">
+                    <div class="icon-img-wrap" style="background: #e23744;">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=120&q=80" alt="Zomato">
+                    </div>
+                    <span class="app-name">Zomato</span>
+                </a>
+
+                <!-- Spotify -->
+                <a href="https://spotify.com" target="_blank" class="app-icon-card">
+                    <div class="icon-img-wrap" style="background: #1db954;">
+                        <img src="https://images.unsplash.com/photo-1614680376408-81e91ffe3db7?auto=format&fit=crop&w=120&q=80" alt="Spotify">
+                    </div>
+                    <span class="app-name">Spotify</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TASK 2: Horizontal Spotify Playlist Bar (Flexbox align-items)
+             ======================================================== -->
+        <section class="section-box">
+            <span class="badge-tag">Task 2: Flexbox align-items</span>
+            <h2>Spotify Horizontal Playlist Bar</h2>
+            <p class="desc">5 song cards laid out horizontally using Flexbox with <code>align-items: center</code> to vertically center text and artwork:</p>
+
+            <div class="spotify-playlist-bar">
+                <!-- Song 1 -->
+                <div class="song-card">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=120&q=80" alt="Album Cover" class="song-thumbnail">
+                    <div class="song-info">
+                        <span class="song-title">Blinding Lights</span>
+                        <span class="song-artist">The Weeknd</span>
+                    </div>
+                </div>
+
+                <!-- Song 2 -->
+                <div class="song-card">
+                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=120&q=80" alt="Album Cover" class="song-thumbnail">
+                    <div class="song-info">
+                        <span class="song-title">Levitating</span>
+                        <span class="song-artist">Dua Lipa</span>
+                    </div>
+                </div>
+
+                <!-- Song 3 -->
+                <div class="song-card">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=120&q=80" alt="Album Cover" class="song-thumbnail">
+                    <div class="song-info">
+                        <span class="song-title">Shape of You</span>
+                        <span class="song-artist">Ed Sheeran</span>
+                    </div>
+                </div>
+
+                <!-- Song 4 -->
+                <div class="song-card">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=120&q=80" alt="Album Cover" class="song-thumbnail">
+                    <div class="song-info">
+                        <span class="song-title">As It Was</span>
+                        <span class="song-artist">Harry Styles</span>
+                    </div>
+                </div>
+
+                <!-- Song 5 -->
+                <div class="song-card">
+                    <img src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?auto=format&fit=crop&w=120&q=80" alt="Album Cover" class="song-thumbnail">
+                    <div class="song-info">
+                        <span class="song-title">Stay With Me</span>
+                        <span class="song-artist">Sam Smith</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             TASK 3 & 4: Flipkart Responsive Product Grid (CSS Grid)
+             ======================================================== -->
+        <section class="section-box">
+            <span class="badge-tag">Task 3 & 4: CSS Grid & Responsive Media Queries</span>
+            <h2>Flipkart Product Grid (Responsive 3 &rarr; 2 &rarr; 1 Column)</h2>
+            <p class="desc">
+                Arranged using CSS Grid (<code>grid-template-columns: repeat(3, 1fr)</code> on Desktop).<br>
+                <strong>Resize browser:</strong> Adapts to <strong>2 columns</strong> on Tablet (&le;992px) and <strong>1 column</strong> on Mobile (&le;600px).
+            </p>
+
+            <div class="flipkart-product-grid">
+                <!-- Card 1 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" alt="Wireless Headphones" class="product-img">
+                    <span class="product-title">Sony Noise Cancelling Headphones</span>
+                    <span class="product-rating">★ 4.6 (12,840)</span>
+                    <div class="product-price-row">
+                        <span class="price-now">₹19,990</span>
+                        <span class="price-original">₹24,990</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=400&q=80" alt="Smart Fitness Watch" class="product-img">
+                    <span class="product-title">AMOLED Pro Smart Fitness Watch</span>
+                    <span class="product-rating">★ 4.4 (8,920)</span>
+                    <div class="product-price-row">
+                        <span class="price-now">₹3,499</span>
+                        <span class="price-original">₹6,999</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1585060544812-6b45742d762f?auto=format&fit=crop&w=400&q=80" alt="Smartphone 5G" class="product-img">
+                    <span class="product-title">Samsung Galaxy 5G Flagship</span>
+                    <span class="product-rating">★ 4.7 (42,110)</span>
+                    <div class="product-price-row">
+                        <span class="price-now">₹74,999</span>
+                        <span class="price-original">₹89,999</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=400&q=80" alt="MacBook Laptop" class="product-img">
+                    <span class="product-title">Ultra-Slim 15" M2 Laptop</span>
+                    <span class="product-rating">★ 4.9 (18,340)</span>
+                    <div class="product-price-row">
+                        <span class="price-now">₹1,14,900</span>
+                        <span class="price-original">₹1,24,900</span>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?auto=format&fit=crop&w=400&q=80" alt="Bluetooth Speaker" class="product-img">
+                    <span class="product-title">Waterproof Bass Portable Speaker</span>
+                    <span class="product-rating">★ 4.5 (9,410)</span>
+                    <div class="product-price-row">
+                        <span class="price-now">₹2,999</span>
+                        <span class="price-original">₹4,999</span>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=400&q=80" alt="Instant Film Camera" class="product-img">
+                    <span class="product-title">Fujifilm Instant Camera Retro</span>
+                    <span class="product-rating">★ 4.6 (6,215)</span>
+                    <div class="product-price-row">
+                        <span class="price-now">₹5,499</span>
+                        <span class="price-original">₹7,999</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="../index.html" style="color: #6366f1; text-decoration: none; font-weight: bold;">&larr; Back to Curriculum Master Hub</a>
+        </div>
+    </div>
+
+</body>
+</html>

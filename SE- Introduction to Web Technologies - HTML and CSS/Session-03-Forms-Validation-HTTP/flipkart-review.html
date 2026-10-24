@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipkart Product Review Form</title>
+    <style>
+        :root {
+            --flipkart-blue: #2874f0;
+            --flipkart-yellow: #ff9f00;
+            --flipkart-dark: #212121;
+            --bg-page: #f1f3f6;
+            --border: #e0e0e0;
+        }
+
+        body {
+            font-family: Roboto, Arial, sans-serif;
+            background-color: var(--bg-page);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .review-card {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            max-width: 520px;
+            width: 100%;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        .header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            color: var(--flipkart-blue);
+            font-size: 1.5rem;
+            margin: 0 0 6px 0;
+        }
+
+        .header p {
+            color: #878787;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--flipkart-dark);
+            margin-bottom: 8px;
+        }
+
+        .required-star {
+            color: #e53935;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--flipkart-blue);
+            box-shadow: 0 0 0 3px rgba(40, 116, 240, 0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .hint {
+            font-size: 0.8rem;
+            color: #878787;
+            margin-top: 4px;
+        }
+
+        .submit-btn {
+            background-color: var(--flipkart-yellow);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 4px;
+            padding: 14px 24px;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .submit-btn:hover {
+            background-color: #f39700;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.99);
+        }
+
+        .devtools-info {
+            background: #fff8e1;
+            border: 1px solid #ffe082;
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin-top: 24px;
+            font-size: 0.85rem;
+            color: #6d4c41;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="review-card">
+        <div class="header">
+            <h1>Rate & Review Product</h1>
+            <p>Certified Buyer Review for <em>Apple iPhone 15 (128 GB)</em></p>
+        </div>
+
+        <!-- Task 3: Form configured with POST method -->
+        <!-- Note: action points to a mock echo or same page for testing with DevTools Network tab -->
+        <form action="flipkart-review.html" method="POST" id="reviewForm">
+            
+            <!-- Task 1 & 2: Username Input with required validation -->
+            <div class="form-group">
+                <label for="username">
+                    Your Name / Username <span class="required-star">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    placeholder="Enter your full name" 
+                    required 
+                    autocomplete="name"
+                >
+            </div>
+
+            <!-- Task 1 & 2: Dropdown Rating (1 to 5) with default unselectable option and required -->
+            <div class="form-group">
+                <label for="rating">
+                    Product Rating <span class="required-star">*</span>
+                </label>
+                <select id="rating" name="rating" required>
+                    <!-- Default unselectable option using empty value & disabled selected -->
+                    <option value="" disabled selected>-- Select a Rating (1 to 5 Stars) --</option>
+                    <option value="5">★★★★★ 5 - Excellent</option>
+                    <option value="4">★★★★☆ 4 - Very Good</option>
+                    <option value="3">★★★☆☆ 3 - Average</option>
+                    <option value="2">★★☆☆☆ 2 - Poor</option>
+                    <option value="1">★☆☆☆☆ 1 - Terrible</option>
+                </select>
+                <div class="hint">Please choose a rating from the dropdown</div>
+            </div>
+
+            <!-- Task 1 & 2: Review Message textarea with minlength="20" and required -->
+            <div class="form-group">
+                <label for="reviewMessage">
+                    Review Description <span class="required-star">*</span>
+                </label>
+                <textarea 
+                    id="reviewMessage" 
+                    name="review_message" 
+                    placeholder="Tell us what you liked or disliked about this product (minimum 20 characters)..." 
+                    minlength="20" 
+                    required
+                ></textarea>
+                <div class="hint">Minimum 20 characters required for detailed feedback.</div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn">Submit Review</button>
+
+            <!-- Task 3 DevTools Network inspection guide -->
+            <div class="devtools-info">
+                <strong>💡 Task 3 Tip: How to view POST Request Data in Chrome DevTools:</strong>
+                <ol style="margin: 6px 0 0 18px; padding: 0;">
+                    <li>Press <strong>F12</strong> to open Chrome DevTools and switch to the <strong>Network</strong> tab.</li>
+                    <li>Check the <strong>Preserve log</strong> checkbox so requests aren't cleared on reload.</li>
+                    <li>Fill out the form with valid data and click <strong>Submit Review</strong>.</li>
+                    <li>Click on the request named <code>flipkart-review.html</code> in the Network list.</li>
+                    <li>Select the <strong>Payload</strong> tab to see your submitted form data (<code>username</code>, <code>rating</code>, <code>review_message</code>).</li>
+                </ol>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

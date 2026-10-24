@@ -1,0 +1,296 @@
+/* ==========================================================================
+   SESSION 6: CSS Box Model, Display Types & Positioning
+   styles.css
+   ========================================================================== */
+
+/* Universal Box Sizing */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #f4f6f9;
+    color: #1f2937;
+    margin: 0;
+    padding: 30px 20px 100px 20px; /* 100px bottom padding to allow scrolling past fixed badge */
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.demo-section {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 35px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e5e7eb;
+}
+
+.section-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background-color: #e0f2fe;
+    color: #0369a1;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   TASK 5: REUSABLE CSS CLASSES (DRY PRINCIPLE FOR MAINTAINABILITY)
+   --------------------------------------------------------------------------
+   MAINTAINABILITY EXPLANATION:
+   Instead of repeating hard-coded `margin: 16px; padding: 16px;` inside every 
+   individual card and component, we define single-responsibility utility classes
+   such as `.box-card`, `.pad-md`, and `.badge-base`.
+   
+   HOW THIS IMPROVES MAINTAINABILITY:
+   1. Single Source of Truth: When the design system evolves (e.g., updating card
+      padding from 16px to 20px), you modify one single rule in CSS rather than 
+      hunting through dozens of disparate selectors.
+   2. Consistency: Ensures uniform visual rhythm and alignment across all pages.
+   3. Reduced File Size: Eliminates redundant declarations, decreasing bundle size.
+   ========================================================================== */
+.box-card {
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    background-color: #ffffff;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.pad-md {
+    padding: 16px;
+}
+
+.pad-sm {
+    padding: 8px 12px;
+}
+
+.gap-mb {
+    margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   TASK 1: Zomato Restaurant Card (Box Model: Margin, Padding, Visible Border)
+   ========================================================================== */
+.zomato-card {
+    /* Margin separates card from siblings */
+    margin: 20px 0;
+    /* Visible border clearly separating card boundaries */
+    border: 2px solid #e23744;
+    border-radius: 12px;
+    background: #ffffff;
+    max-width: 360px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(226, 55, 68, 0.1);
+}
+
+.zomato-card-header {
+    /* Padding provides breathing room between content and borders */
+    padding: 16px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.zomato-card-header h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.25rem;
+    color: #111827;
+}
+
+.zomato-card-body {
+    padding: 14px 16px;
+    border-bottom: 1px dashed #e5e7eb;
+    color: #4b5563;
+}
+
+.zomato-card-footer {
+    padding: 12px 16px;
+    background-color: #fff9f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rating-pill {
+    background-color: #24963f;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+/* ==========================================================================
+   TASK 2: Flipkart Product Tile with Display Properties (block, inline-block, none)
+   ========================================================================== */
+.product-tile {
+    max-width: 260px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    background: #ffffff;
+    display: inline-block; /* Display inline-block allows tiles to sit side-by-side */
+    margin-right: 15px;
+    vertical-align: top;
+}
+
+.product-tile img {
+    /* Display: block occupies full width of its container line */
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.product-name {
+    /* Display: block allows name to wrap naturally and force price underneath */
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 8px;
+    text-decoration: none;
+}
+
+.product-price {
+    /* Display: inline-block respects height, padding, and width */
+    display: inline-block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #2874f0;
+    background: #eff6ff;
+    padding: 4px 12px;
+    border-radius: 6px;
+}
+
+/* Toggled class to hide price completely using display: none */
+.hide-price {
+    display: none !important;
+}
+
+.toggle-price-btn {
+    margin-top: 15px;
+    padding: 8px 16px;
+    background-color: #2874f0;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   TASK 3: Fixed-Position WhatsApp Chat Notification Badge
+   - position: fixed at bottom right
+   - Always visible when scrolling
+   ========================================================================== */
+.whatsapp-fixed-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9999;
+    
+    background-color: #25d366;
+    color: #ffffff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    box-shadow: 0 4px 18px rgba(37, 211, 102, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.whatsapp-fixed-btn:hover {
+    transform: scale(1.08) translateY(-3px);
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-fixed-btn svg {
+    width: 32px;
+    height: 32px;
+    fill: currentColor;
+}
+
+/* Unread Badge Overlay on WhatsApp Icon */
+.whatsapp-counter {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background-color: #ef4444;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #ffffff;
+}
+
+/* ==========================================================================
+   TASK 4: BookMyShow Poster Grid (position: relative & position: absolute)
+   - Parent: position: relative
+   - Child badge: position: absolute (top & left overlay)
+   ========================================================================== */
+.poster-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.poster-item {
+    /* Critical: Parent establishes the positioning coordinate context */
+    position: relative;
+    width: 200px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.poster-item img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Absolute 'NEW' badge overlaying top-left corner of the relative parent */
+.badge-new {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    
+    background: linear-gradient(135deg, #f84464 0%, #d63351 100%);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    z-index: 10;
+}
+
+.poster-title {
+    padding: 10px 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    background-color: #ffffff;
+    margin: 0;
+}
