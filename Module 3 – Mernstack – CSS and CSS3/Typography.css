@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 body {
     font-family: 'Roboto', sans-serif;
     padding: 20px;
@@ -9,4 +10,17 @@ h1 {
 
 p {
     line-height: 1.6;
+=======
+body {
+    font-family: 'Roboto', sans-serif;
+    padding: 20px;
+}
+
+h1 {
+    font-family: 'Poppins', sans-serif;
+}
+
+p {
+    line-height: 1.6;
+>>>>>>> c331f96de3bd8ed197b89ec77f028b7808b5d44b
 }

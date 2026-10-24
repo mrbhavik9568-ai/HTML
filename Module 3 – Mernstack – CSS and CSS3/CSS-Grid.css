@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -14,4 +15,22 @@
 .card:hover {
     background: blue;
     color: white;
+=======
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 20px;
+}
+
+.card {
+    background: lightblue;
+    padding: 20px;
+    text-align: center;
+}
+
+.card:hover {
+    background: blue;
+    color: white;
+>>>>>>> c331f96de3bd8ed197b89ec77f028b7808b5d44b
 }

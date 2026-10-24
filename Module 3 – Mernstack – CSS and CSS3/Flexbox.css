@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 .container {
     display: flex;
     flex-direction: column;
@@ -24,4 +25,32 @@ aside {
 section {
     width: 70%;
     background: white;
+=======
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+header, footer {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+.main {
+    display: flex;
+    flex: 1;
+}
+
+aside {
+    width: 30%;
+    background: lightgray;
+}
+
+section {
+    width: 70%;
+    background: white;
+>>>>>>> c331f96de3bd8ed197b89ec77f028b7808b5d44b
 }
